@@ -255,6 +255,18 @@ function initPointerEffects() {
       }
       if (reduced()) return;
 
+      // The footer crowd watches the pointer: -1..1 from the crowd's centre.
+      const crowd = $('[data-crowd]');
+      if (crowd) {
+        const r = crowd.getBoundingClientRect();
+        if (r.top < innerHeight && r.bottom > 0) {
+          const lx = Math.max(-1, Math.min(1, (e.clientX - (r.left + r.width / 2)) / (r.width / 2)));
+          const ly = Math.max(-1, Math.min(1, (e.clientY - (r.top + r.height / 2)) / (r.height / 2)));
+          crowd.style.setProperty('--lx', lx.toFixed(2));
+          crowd.style.setProperty('--ly', ly.toFixed(2));
+        }
+      }
+
       const tilt = target.closest<HTMLElement>('[data-tilt]');
       if (tilted && tilted !== tilt) tilted.style.transform = '';
       tilted = tilt;

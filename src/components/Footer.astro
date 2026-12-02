@@ -1,9 +1,14 @@
 ---
 import { profile } from '../data/profile';
+import Crowd from './Crowd.astro';
 const year = new Date().getFullYear();
 ---
 
 <footer>
+  <div class="container bye">
+    <p class="see" data-reveal>See you around.</p>
+  </div>
+  <Crowd />
   <div class="container row">
     <p class="mono">© {year} {profile.name}. Built with Astro, deployed by GitHub Actions.</p>
     <p class="mono hint">press <kbd>⌘K</kbd> or <kbd>/</kbd> anywhere</p>
@@ -13,7 +18,20 @@ const year = new Date().getFullYear();
 <style>
   footer {
     border-top: 1px solid var(--line);
-    padding: 28px 0 36px;
+    padding: clamp(56px, 8vw, 96px) 0 36px;
+    overflow: hidden;
+  }
+  .see {
+    margin: 0;
+    font-size: clamp(36px, 6vw, 72px);
+    font-weight: 650;
+    letter-spacing: -0.045em;
+    line-height: 1;
+  }
+  .row {
+    position: relative;
+    padding-top: 24px;
+    border-top: 1px solid var(--line);
   }
   .row {
     display: flex;
