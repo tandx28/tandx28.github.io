@@ -11,7 +11,7 @@ const items: Item[] = [
   { group: 'go to', label: 'About', hint: '#about', href: '/#about' },
   { group: 'go to', label: 'How I build with AI', hint: '#ai', href: '/#ai' },
   { group: 'go to', label: 'Work', hint: '#work', href: '/#work' },
-  { group: 'go to', label: 'Journey', hint: '#journey', href: '/#journey' },
+  { group: 'go to', label: 'Experience', hint: '#journey', href: '/#journey' },
   { group: 'go to', label: 'Stack', hint: '#stack', href: '/#stack' },
   { group: 'go to', label: 'Community', hint: '#community', href: '/#community' },
   { group: 'go to', label: 'Contact', hint: '#contact', href: '/#contact' },
@@ -35,12 +35,12 @@ const items: Item[] = [
   <div class="panel" role="dialog" aria-modal="true" aria-label="Command menu">
     <div class="search">
       <span class="mono p">&gt;</span>
-      <input type="text" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false" />
+      <input type="text" role="combobox" aria-expanded="true" aria-controls="palette-list" placeholder="Type a command or search…" aria-label="Search commands" autocomplete="off" spellcheck="false" />
       <kbd class="mono">esc</kbd>
     </div>
-    <ul role="listbox">
-      {items.map((it) => (
-        <li role="option" data-group={it.group}>
+    <ul role="listbox" id="palette-list" aria-label="Commands">
+      {items.map((it, i) => (
+        <li role="option" id={`cmd-${i}`} aria-selected="false" data-group={it.group}>
           {it.href ? (
             <a href={it.href} target={it.external ? '_blank' : undefined} rel={it.external ? 'noopener' : undefined}>
               <span class="g mono">{it.group}</span><span class="l">{it.label}</span><span class="h mono">{it.hint}</span>

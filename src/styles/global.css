@@ -1,3 +1,18 @@
+/* Hosted here so visitors never contact a font service. Both are under the SIL
+   Open Font License (github.com/rsms/inter, github.com/JetBrains/JetBrainsMono). */
+@font-face {
+  font-family: 'Inter Tight';
+  src: url('/fonts/inter-tight.woff2') format('woff2');
+  font-weight: 400 700;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'JetBrains Mono';
+  src: url('/fonts/jetbrains-mono.woff2') format('woff2');
+  font-weight: 400 500;
+  font-display: swap;
+}
+
 /* Colour tokens. Dark is the default; light follows the system unless the
    visitor picks a theme with the toggle (stored as data-theme on <html>). */
 :root {
@@ -19,6 +34,9 @@
   --err: #f87171;
   --shadow: 0 30px 80px -30px rgba(0, 0, 0, 0.8);
   --dot: rgba(148, 163, 184, 0.18);
+  /* How much black goes into a project's colour when it is used for text. The
+     colours are picked for the dark theme and are too pale to read on light. */
+  --acc-shade: 0%;
   color-scheme: dark;
 
   --font-sans: 'Inter Tight', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -46,6 +64,7 @@
     --glow: rgba(13, 148, 136, 0.12);
     --shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.35);
     --dot: rgba(15, 23, 42, 0.14);
+    --acc-shade: 55%;
     color-scheme: light;
   }
 }
@@ -66,6 +85,7 @@
   --glow: rgba(13, 148, 136, 0.12);
   --shadow: 0 30px 70px -35px rgba(15, 23, 42, 0.35);
   --dot: rgba(15, 23, 42, 0.14);
+  --acc-shade: 55%;
   color-scheme: light;
 }
 
@@ -147,7 +167,7 @@ kbd,
 /* Section scaffolding */
 section {
   position: relative;
-  padding: clamp(80px, 12vw, 140px) 0;
+  padding: clamp(56px, 7vw, 88px) 0;
 }
 
 .eyebrow {
@@ -174,7 +194,7 @@ section {
   letter-spacing: -0.035em;
   font-weight: 650;
   margin: 0 0 20px;
-  max-width: 18ch;
+  max-width: 24ch;
 }
 
 .lede {

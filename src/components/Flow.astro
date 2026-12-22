@@ -1,0 +1,115 @@
+---
+// A left-to-right diagram of how a project fits together. Each inner list is
+// one step; two boxes in the same step sit above each other.
+interface Props {
+  title: string;
+  steps: { name: string; note?: string }[][];
+}
+const { title, steps } = Astro.props;
+---
+
+<figure class="flow" data-reveal>
+  <figcaption class="mono">{title}</figcaption>
+  <ol>
+    {steps.map((step) => (
+      <li>
+        {step.map((n) => (
+          <div class="node">
+            <strong>{n.name}</strong>
+            {n.note && <span>{n.note}</span>}
+          </div>
+        ))}
+      </li>
+    ))}
+  </ol>
+</figure>
+
+<style>
+  .flow {
+    margin: 0;
+    padding: 22px;
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    background: var(--surface);
+  }
+  .flow + .flow {
+    margin-top: 16px;
+  }
+  figcaption {
+    font-size: 13px;
+    color: var(--acc-text);
+    margin-bottom: 18px;
+  }
+  ol {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    gap: 40px;
+  }
+  li {
+    position: relative;
+    flex: 1 1 0;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 12px;
+  }
+  /* The link to the next step, with dashes that move the way the data does. */
+  li:not(:last-child)::after {
+    content: '';
+    position: absolute;
+    left: calc(100% + 6px);
+    top: calc(50% - 1px);
+    width: 28px;
+    height: 2px;
+    background: repeating-linear-gradient(90deg, var(--acc-text) 0 6px, transparent 6px 12px);
+    background-size: 12px 100%;
+    animation: along 0.9s linear infinite;
+  }
+  @keyframes along {
+    to {
+      background-position-x: 12px;
+    }
+  }
+  .node {
+    padding: 14px;
+    border: 1px solid var(--line-strong);
+    border-radius: 12px;
+    background: var(--bg-2);
+  }
+  strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.3;
+  }
+  .node span {
+    display: block;
+    margin-top: 4px;
+    font-size: 13px;
+    line-height: 1.45;
+    color: var(--muted);
+  }
+  @media (max-width: 860px) {
+    ol {
+      flex-direction: column;
+      gap: 30px;
+    }
+    li:not(:last-child)::after {
+      left: 50%;
+      top: calc(100% + 4px);
+      width: 2px;
+      height: 22px;
+      background: repeating-linear-gradient(var(--acc-text) 0 6px, transparent 6px 12px);
+      background-size: 100% 12px;
+      animation-name: down;
+    }
+    @keyframes down {
+      to {
+        background-position-y: 12px;
+      }
+    }
+  }
+</style>

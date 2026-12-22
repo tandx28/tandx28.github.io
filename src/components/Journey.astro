@@ -4,10 +4,11 @@ import { journey } from '../data/profile';
 
 <section id="journey">
   <div class="container">
-    <p class="eyebrow" data-reveal>05 / journey</p>
+    <p class="eyebrow" data-reveal>02 / experience</p>
     <h2 class="h2" data-reveal data-scramble-on-view>Where I've <span class="grad">learned the craft.</span></h2>
-    <ol class="line" data-timeline>
-      <span class="rail" aria-hidden="true"><span class="fill"></span></span>
+    <div class="wrap" data-timeline>
+    <span class="rail" aria-hidden="true"><span class="fill"></span></span>
+    <ol class="line">
       {journey.map((j, i) => (
         <li data-reveal style={`--i:${i}`}>
           <span class="node" aria-hidden="true"></span>
@@ -22,14 +23,18 @@ import { journey } from '../data/profile';
         </li>
       ))}
     </ol>
+    </div>
   </div>
 </section>
 
 <style>
-  .line {
+  .wrap {
     position: relative;
+    margin-top: 36px;
+  }
+  .line {
     list-style: none;
-    margin: 56px 0 0;
+    margin: 0;
     padding: 0 0 0 40px;
   }
   .rail {
@@ -54,7 +59,7 @@ import { journey } from '../data/profile';
     display: grid;
     grid-template-columns: 180px 1fr;
     gap: 24px;
-    padding-bottom: 40px;
+    padding-bottom: 20px;
   }
   .node {
     position: absolute;
@@ -74,7 +79,7 @@ import { journey } from '../data/profile';
     padding-top: 2px;
   }
   .card {
-    padding: 22px 24px;
+    padding: 18px 22px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);

@@ -14,6 +14,9 @@ interface Props {
   schema?: Record<string, unknown>;
   /** Keep this page out of search results (the 404 page). */
   noindex?: boolean;
+  /** Share image under public/, 1200x630, and what it shows. */
+  image?: string;
+  imageAlt?: string;
 }
 
 const {
@@ -21,9 +24,11 @@ const {
   description = profile.summary,
   schema,
   noindex = false,
+  image = '/og.png',
+  imageAlt = `${profile.name}, software engineer`,
 } = Astro.props;
 const canonical = new URL(Astro.url.pathname, Astro.site);
-const ogImage = new URL('/og.png', Astro.site);
+const ogImage = new URL(image, Astro.site);
 ---
 
 <!doctype html>
@@ -45,33 +50,20 @@ const ogImage = new URL('/og.png', Astro.site);
     <meta property="og:image" content={ogImage} />
     <meta name="twitter:card" content="summary_large_image" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!-- Fonts load without blocking the first paint; system fonts show until they arrive. -->
-    <link
-      rel="preload"
-      as="style"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-    />
-    <link
-      rel="stylesheet"
-      href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap"
-      media="print"
-      onload="this.media='all'"
-    />
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" /></noscript>
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/inter-tight.woff2" crossorigin />
+    <link rel="preload" as="font" type="font/woff2" href="/fonts/jetbrains-mono.woff2" crossorigin />
     <meta name="robots" content={noindex ? 'noindex, follow' : 'index, follow, max-image-preview:large'} />
-    <!-- Security: only this site, Google Fonts and inline theme/JSON-LD scripts may load. GitHub Pages cannot send headers, so this is set here. -->
+    <!-- Security: only files from this site may load, and no inline scripts run. Inline styles stay allowed because the animations set them. GitHub Pages cannot send headers, so this is set here. -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
+      content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; object-src 'none'; base-uri 'self'; form-action 'self'; upgrade-insecure-requests"
     />
     <meta name="referrer" content="strict-origin-when-cross-origin" />
     <meta property="og:site_name" content={`${profile.name} portfolio`} />
     <meta property="og:locale" content="en_SG" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content={`${profile.name}, software engineer`} />
+    <meta property="og:image:alt" content={imageAlt} />
     <link rel="sitemap" href="/sitemap.xml" />
 
     <script type="application/ld+json" set:html={JSON.stringify({
@@ -83,7 +75,7 @@ const ogImage = new URL('/og.png', Astro.site);
           name: profile.name,
           alternateName: ['De Xun Tan', 'Tan Dexun', profile.handle],
           url: Astro.site?.toString(),
-          image: ogImage.href,
+          image: new URL('/og.png', Astro.site).href,
           email: `mailto:${profile.email}`,
           jobTitle: 'Software Engineer',
           address: { '@type': 'PostalAddress', addressCountry: 'SG', addressLocality: 'Singapore' },
@@ -103,24 +95,7 @@ const ogImage = new URL('/og.png', Astro.site);
       ],
     })} />
 
-    <!-- Runs before paint so a stored theme never flashes the wrong colours. -->
-    <script is:inline>
-      (function () {
-        var d = document.documentElement;
-        d.classList.add('js');
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') d.dataset.theme = t;
-        } catch (e) {}
-      })();
-      document.addEventListener('astro:after-swap', function () {
-        document.documentElement.classList.add('js');
-        try {
-          var t = localStorage.getItem('theme');
-          if (t === 'light' || t === 'dark') document.documentElement.dataset.theme = t;
-        } catch (e) {}
-      });
-    </script>
+    <script is:inline src="/theme.js"></script>
     <ClientRouter />
   </head>
   <body>

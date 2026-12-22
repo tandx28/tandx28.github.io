@@ -18,12 +18,20 @@ export const profile = {
 
 export const nav = [
   { href: '/#about', label: 'about' },
-  { href: '/#ai', label: 'ai' },
+  { href: '/#journey', label: 'experience' },
   { href: '/#work', label: 'work' },
   { href: '/#lab', label: 'lab' },
-  { href: '/#journey', label: 'journey' },
+  { href: '/#ai', label: 'ai' },
   { href: '/#community', label: 'community' },
   { href: '/#contact', label: 'contact' },
+];
+
+/** The strip under the hero: what a recruiter wants to know in ten seconds. */
+export const highlights = [
+  { k: 'A*STAR', v: 'Software Development Intern, Angular and .NET', href: '#journey' },
+  { k: 'Singapore Police Force', v: 'Cybercrime Operator, SPF Director’s Award', href: '#journey' },
+  { k: 'NUS Computing', v: 'Computer Science, graduating Dec 2029', href: '#journey' },
+  { k: '3.82 GPA', v: 'Diploma in IT, Singapore Polytechnic', href: '#journey' },
 ];
 
 /** How I build with AI. Every line is something I actually do. */
@@ -100,8 +108,8 @@ export const stack: { group: string; items: string[] }[] = [
   { group: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL', 'R'] },
   { group: 'frontend', items: ['Angular', 'React', 'Astro', 'Three.js', 'Vite', 'Webpack'] },
   { group: 'backend', items: ['.NET', 'Node.js', 'REST', 'Swagger', 'Postman', 'Keycloak'] },
-  { group: 'devops & cloud', items: ['GitHub Actions', 'CI/CD', 'Docker', 'AWS (serverless)', 'Vercel', 'Linux', 'launchd / cron'] },
+  { group: 'devops & cloud', items: ['GitHub Actions', 'CI/CD', 'Docker', 'AWS (serverless)', 'Vercel', 'Linux', 'WSL 2', 'Tailscale', 'launchd / cron'] },
   { group: 'data', items: ['MySQL', 'SQL Server', 'MongoDB', 'Redis'] },
-  { group: 'ai', items: ['Claude Code', 'Codex', 'Claude API', 'Ollama', 'MCP', 'Sub-agents', 'Prompt design'] },
-  { group: 'practice', items: ['Vitest', 'node:test', 'CI/CD', 'Git', 'Secure coding'] },
+  { group: 'ai', items: ['Claude Code', 'Codex', 'Claude API', 'Ollama', 'Open WebUI', 'RAG', 'MCP', 'Sub-agents', 'Prompt design'] },
+  { group: 'practice', items: ['Vitest', 'node:test', 'Git', 'Secure coding'] },
 ];

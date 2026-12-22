@@ -1,7 +1,7 @@
 ---
 // Art for a project card: the screenshot when there is one, otherwise a small
 // drawn scene that hints at the work (routes for logistics, a page wireframe
-// for a website, stages for a pipeline, files syncing for the vault). Drawn in SVG so it follows the theme colours.
+// for a website, notes feeding a graphics card for the AI lab, stages for a pipeline, files syncing for the vault). Drawn in SVG so it follows the theme colours.
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
 
@@ -40,6 +40,24 @@ const { id, title, cover } = Astro.props;
     <circle r="5" class="job"><animateMotion dur="3s" repeatCount="indefinite" path="M10 120 H390" /></circle>
     <circle r="5" class="job"><animateMotion dur="3s" begin="1.5s" repeatCount="indefinite" path="M10 120 H390" /></circle>
   </svg>
+) : id === 'home-ai-lab' ? (
+  <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="gpu">
+    <path class="lane" d="M118 120 H190" />
+    <g class="notes">
+      {[0, 1, 2].map((n) => <rect x={52 + n * 9} y={84 + n * 9} width="52" height="56" rx="6" />)}
+      <text x="87" y="136" text-anchor="middle">notes</text>
+    </g>
+    <circle r="4" class="job"><animateMotion dur="2.2s" repeatCount="indefinite" path="M118 120 H190" /></circle>
+    <rect x="194" y="70" width="162" height="100" rx="12" class="card-body" />
+    {[232, 292].map((x) => (
+      <g transform={`translate(${x} 120)`}>
+        <circle r="26" class="ring" />
+        <g class="fan">{[0, 60, 120].map((a) => <path d="M0 -21 V21" transform={`rotate(${a})`} />)}</g>
+      </g>
+    ))}
+    {[0, 1, 2, 3].map((n) => <rect x="334" y={90 + n * 16} width="10" height="9" rx="2" class="mem" style={`--d:${n * 0.3}s`} />)}
+    <text x="275" y="188" text-anchor="middle">20B on one GPU</text>
+  </svg>
 ) : id === 'study-vault' ? (
   <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="sync">
     <g class="src"><rect x="40" y="70" width="90" height="100" rx="10" /><text x="85" y="126" text-anchor="middle">Canvas</text></g>
@@ -51,7 +69,7 @@ const { id, title, cover } = Astro.props;
     {[0, 1].map((n) => (
       <rect class="doc b" width="14" height="18" rx="2" y="126" style={`--d:${0.45 + n * 1.35}s`} />
     ))}
-    <text x="200" y="196" text-anchor="middle" class="clock">00:10 nightly</text>
+    <text x="200" y="188" text-anchor="middle" class="clock">00:10 nightly</text>
   </svg>
 ) : (
   <svg viewBox="0 0 400 240" preserveAspectRatio="xMidYMid slice" aria-hidden="true" class="wire">
@@ -173,6 +191,49 @@ const { id, title, cover } = Astro.props;
   .pipe .job {
     fill: var(--acc);
     filter: drop-shadow(0 0 5px var(--acc));
+  }
+  .gpu .notes rect,
+  .gpu .card-body {
+    fill: var(--bg);
+    stroke: var(--acc);
+    stroke-width: 1.5;
+  }
+  .gpu .lane,
+  .gpu .ring,
+  .gpu .fan path {
+    fill: none;
+    stroke: var(--line-strong);
+    stroke-width: 2;
+  }
+  .gpu .lane {
+    stroke-dasharray: 4 6;
+  }
+  .gpu .fan path {
+    stroke: var(--acc);
+    stroke-linecap: round;
+    opacity: 0.7;
+  }
+  .gpu .fan {
+    animation: spin 2.4s linear infinite;
+  }
+  .gpu .job,
+  .gpu .mem {
+    fill: var(--acc);
+  }
+  .gpu .mem {
+    animation: fill-up 2.4s linear infinite;
+    animation-delay: var(--d);
+  }
+  .gpu text {
+    fill: var(--muted);
+    font: 11px var(--font-mono);
+  }
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+  }
+  @keyframes fill-up {
+    0%, 100% { opacity: 0.25; }
+    50% { opacity: 1; }
   }
   @keyframes glow {
     0%, 100% { fill: var(--bg); }

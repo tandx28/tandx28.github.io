@@ -4,7 +4,7 @@ short: 'stop-motion F1 build'
 tagline: A stop-motion film of a Formula 1 car assembled from paper cut-outs on a blueprint, fifteen assemblies in race-team order. Scrub it, step it pose by pose, or reshoot it on ones, twos or threes.
 tier: lab
 kind: film
-order: 12
+order: 13
 year: '2026'
 status: live
 stack: [Canvas 2D, Stop motion, Animation]

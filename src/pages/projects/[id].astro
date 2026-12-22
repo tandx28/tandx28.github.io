@@ -2,6 +2,7 @@
 import { getCollection, render } from 'astro:content';
 import Base from '../../layouts/Base.astro';
 import { Image } from 'astro:assets';
+import Flow from '../../components/Flow.astro';
 
 export async function getStaticPaths() {
   const all = (await getCollection('projects'))
@@ -18,6 +19,8 @@ const d = p.data;
 <Base
   title={`${d.seoTitle ?? `${d.title}: ${d.short}`} | Tan De Xun`}
   description={d.tagline}
+  image={`/og/${p.id}.jpg`}
+  imageAlt={`${d.title}, a project by Tan De Xun`}
   schema={{
     '@type': d.live ? 'SoftwareApplication' : 'CreativeWork',
     name: d.title,
@@ -52,6 +55,17 @@ const d = p.data;
         <a class="shot" href={d.live} target="_blank" rel="noopener"><Image src={d.cover} alt={`Screenshot of ${d.title}`} widths={[640, 1000, 1280]} sizes="(max-width: 1160px) 92vw, 1080px" format="webp" quality={78} loading="eager" class="shot-img" /></a>
       </div>
     )}
+    {d.brief && (
+      <div class="container">
+        <dl class="brief" data-reveal>
+          <div><dt class="mono">problem</dt><dd>{d.brief.problem}</dd></div>
+          <div><dt class="mono">decision</dt><dd>{d.brief.decision}</dd></div>
+          <div><dt class="mono">result</dt><dd>{d.brief.result}</dd></div>
+        </dl>
+        {d.flow && <Flow title={d.flow.title} steps={d.flow.steps} />}
+        {d.network && <Flow title={d.network.title} steps={d.network.steps} />}
+      </div>
+    )}
     <div class="container body">
       <aside data-reveal>
         <p class="mono k">stack</p>
@@ -72,27 +86,27 @@ const d = p.data;
 
 <style>
   .head {
-    padding-top: 140px;
-    padding-bottom: 40px;
+    padding-top: 112px;
+    padding-bottom: 32px;
   }
   .back {
     display: inline-block;
     font-size: 13px;
     color: var(--muted);
-    margin-bottom: 40px;
+    margin-bottom: 28px;
     transition: color 0.2s, transform 0.3s var(--ease);
   }
   .back:hover {
-    color: var(--acc);
+    color: var(--acc-text);
     transform: translateX(-4px);
   }
   .meta {
-    color: var(--acc);
+    color: var(--acc-text);
     font-size: 13px;
     margin: 0 0 12px;
   }
   h1 {
-    font-size: clamp(48px, 9vw, 110px);
+    font-size: clamp(42px, 7vw, 84px);
     letter-spacing: -0.055em;
     line-height: 0.95;
     margin: 0 0 24px;
@@ -111,7 +125,7 @@ const d = p.data;
   .stats {
     list-style: none;
     padding: 0;
-    margin: 56px 0 0;
+    margin: 40px 0 0;
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
     border-top: 1px solid var(--line);
@@ -126,7 +140,7 @@ const d = p.data;
     font-size: clamp(32px, 4vw, 48px);
     font-weight: 650;
     letter-spacing: -0.04em;
-    color: var(--acc);
+    color: var(--acc-text);
   }
   .l {
     color: var(--muted);
@@ -147,6 +161,25 @@ const d = p.data;
   }
   .shot:hover :global(.shot-img) {
     transform: scale(1.02);
+  }
+  article {
+    --acc-text: color-mix(in srgb, var(--acc), #000 var(--acc-shade));
+  }
+  .brief {
+    margin: 40px 0 20px;
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+  }
+  .brief dt {
+    margin-bottom: 8px;
+    font-size: 13px;
+    color: var(--acc-text);
+  }
+  .brief dd {
+    margin: 0;
+    font-size: 17px;
+    line-height: 1.5;
   }
   .body {
     display: grid;
@@ -209,6 +242,10 @@ const d = p.data;
     letter-spacing: -0.03em;
   }
   @media (max-width: 800px) {
+    .brief {
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
     .body {
       grid-template-columns: 1fr;
       gap: 24px;

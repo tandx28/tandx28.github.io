@@ -4,7 +4,7 @@ seoTitle: 'Study vault: nightly Canvas sync with AI agents'
 short: 'nightly Canvas sync with AI agents'
 tagline: A nightly pipeline that pulls every course's files, deadlines and grades from Canvas into a searchable notes vault, coordinated with a separate AI planner agent.
 tier: featured
-order: 3
+order: 4
 year: '2026'
 role: Solo developer
 status: private
@@ -13,6 +13,18 @@ accent: '#5eead4'
 stats:
   - { value: '5', label: 'modules synced nightly' }
   - { value: '2', label: 'agents with separate jobs' }
+brief:
+  problem: Course files, deadlines and grades were spread over many Canvas pages.
+  decision: Sync them nightly, and give each agent its own data so neither can overwrite the other.
+  result: Five modules land in one searchable vault every morning.
+flow:
+  title: what happens each night
+  steps:
+    - [{ name: Planner agent, note: Codex writes the Notion planner at 00:00 }]
+    - [{ name: Done signal, note: The sync waits for it }]
+    - [{ name: Sync agent, note: Claude Code starts at 00:10 }]
+    - [{ name: Canvas API, note: 'Files, deadlines, grades' }, { name: Notion, note: Read-only mirror }]
+    - [{ name: Obsidian vault, note: Searchable text of every file }]
 ---
 
 ## The problem

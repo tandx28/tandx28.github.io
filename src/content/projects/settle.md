@@ -16,6 +16,18 @@ stats:
   - { value: '0', label: 'cents lost to rounding' }
   - { value: '24h', label: 'shared table lifetime' }
   - { value: 'SGD', label: 'PayNow QR, made locally' }
+brief:
+  problem: Splitting a game night by hand takes too long, and rounding leaves cents nobody can explain.
+  decision: Use exact integer maths, and unlock payments only when every player is ready and the table sums to zero.
+  result: A live app that settles to the exact cent and makes PayNow QR codes without sharing payment data.
+flow:
+  title: how a shared table settles
+  steps:
+    - [{ name: Host opens a table, note: Shares a link or QR code }]
+    - [{ name: Players submit, note: Each from their own phone }]
+    - [{ name: Vercel function, note: Saves the result and ready mark in one atomic action }]
+    - [{ name: Redis, note: Table expires after 24 hours }]
+    - [{ name: PayNow QR, note: 'Made on the device, once the total is zero' }]
 ---
 
 ## What it is

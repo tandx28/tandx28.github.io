@@ -92,6 +92,7 @@ const lab = (await getCollection('projects'))
     gap: 20px;
   }
   .tile {
+    --acc-text: color-mix(in srgb, var(--acc), #000 var(--acc-shade));
     --mx: 50%;
     --my: 50%;
     position: relative;
@@ -165,7 +166,7 @@ const lab = (await getCollection('projects'))
     color: var(--faint);
   }
   .go {
-    color: var(--acc);
+    color: var(--acc-text);
     white-space: nowrap;
   }
   .note {

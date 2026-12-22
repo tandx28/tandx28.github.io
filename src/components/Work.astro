@@ -58,12 +58,13 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
 
 <style>
   .cards {
-    margin-top: 56px;
+    margin-top: 36px;
     display: grid;
     grid-template-columns: 1fr 1fr;
     gap: 20px;
   }
   .card {
+    --acc-text: color-mix(in srgb, var(--acc), #000 var(--acc-shade));
     --mx: 50%;
     --my: 50%;
     position: relative;
@@ -209,7 +210,7 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
     font-size: 13px;
   }
   .read {
-    color: var(--acc);
+    color: var(--acc-text);
   }
   .ext {
     color: var(--muted);
@@ -220,7 +221,7 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
   }
 
   .more {
-    margin: 80px 0 10px;
+    margin: 48px 0 6px;
     font-size: 14px;
     font-weight: 400;
     color: var(--faint);
@@ -236,7 +237,7 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
     grid-template-columns: 110px 240px 1fr auto;
     gap: 20px;
     align-items: baseline;
-    padding: 22px 0;
+    padding: 16px 0;
     border-bottom: 1px solid var(--line);
   }
   .rows li::before {

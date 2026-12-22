@@ -4,7 +4,7 @@ seoTitle: 'Content pipeline service (in progress)'
 short: 'scheduled media pipeline (building)'
 tagline: A scheduled backend pipeline that plans, renders and publishes short videos end to end, built as small restartable stages with idempotent uploads. In progress.
 tier: featured
-order: 6
+order: 7
 year: '2026'
 role: Solo developer
 status: in progress
@@ -13,6 +13,18 @@ accent: '#c084fc'
 stats:
   - { value: '5', label: 'restartable stages' }
   - { value: '0', label: 'duplicate uploads by design' }
+brief:
+  problem: A long media job that fails halfway wastes the whole run, or uploads the same video twice.
+  decision: Split it into stages that save their output, and record each upload so it is never repeated blindly.
+  result: In progress. It runs daily on one machine, and the next step is a container on a cloud runner.
+flow:
+  title: the stages
+  steps:
+    - [{ name: Plan, note: A local model writes it }]
+    - [{ name: Assets, note: Images saved to a dated folder }]
+    - [{ name: Narration, note: Audio saved beside them }]
+    - [{ name: Render, note: FFmpeg }]
+    - [{ name: Publish, note: Video ID recorded so it never posts twice }]
 ---
 
 ## What I'm building

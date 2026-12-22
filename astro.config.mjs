@@ -8,4 +8,6 @@ export default defineConfig({
   trailingSlash: 'ignore',
   build: { format: 'directory' },
   prefetch: { prefetchAll: true },
+  // Never inline scripts: the security policy in Base.astro only allows files.
+  vite: { build: { assetsInlineLimit: 0 } },
 });

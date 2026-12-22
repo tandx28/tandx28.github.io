@@ -2,6 +2,11 @@ import { defineCollection } from 'astro:content';
 import { z } from 'astro/zod';
 import { glob } from 'astro/loaders';
 
+const diagram = z.object({
+  title: z.string(),
+  steps: z.array(z.array(z.object({ name: z.string(), note: z.string().optional() }))),
+});
+
 // One Markdown file per project. Front matter drives the cards; the body is
 // the case-study page at /projects/<file name>.
 const projects = defineCollection({
@@ -28,6 +33,12 @@ const projects = defineCollection({
     repo: z.url().optional(),
     /** Two or three short facts shown as big numbers on the case study. */
     stats: z.array(z.object({ value: z.string(), label: z.string() })).default([]),
+    /** The case study in three sentences, for readers who skim. */
+    brief: z.object({ problem: z.string(), decision: z.string(), result: z.string() }).optional(),
+    /** Diagram on the case study: steps left to right, each with one or more boxes. */
+    flow: diagram.optional(),
+    /** A second diagram under the first, for how the machines connect. */
+    network: diagram.optional(),
     /** Screenshot under public/, shown on the card and case study. */
     cover: image().optional(),
     accent: z.string().default('#5eead4'),

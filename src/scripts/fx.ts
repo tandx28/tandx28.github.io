@@ -81,10 +81,16 @@ function initPalette() {
   const visible = () => items.filter((li) => !li.hidden);
   const mark = () => {
     const v = visible();
-    items.forEach((li) => li.classList.remove('sel'));
+    items.forEach((li) => {
+      li.classList.remove('sel');
+      li.setAttribute('aria-selected', 'false');
+    });
+    input.removeAttribute('aria-activedescendant');
     if (v.length) {
       sel = (sel + v.length) % v.length;
       v[sel].classList.add('sel');
+      v[sel].setAttribute('aria-selected', 'true');
+      input.setAttribute('aria-activedescendant', v[sel].id);
       v[sel].scrollIntoView({ block: 'nearest' });
     }
   };
@@ -124,6 +130,8 @@ function initPalette() {
       open();
     } else if (!root.hidden) {
       if (e.key === 'Escape') close();
+      // The menu is modal and driven by the arrow keys, so focus stays in its box.
+      else if (e.key === 'Tab') e.preventDefault();
       else if (e.key === 'ArrowDown') {
         e.preventDefault();
         sel++;
@@ -609,11 +617,12 @@ function initTerminal() {
         `<span class="acc2">${esc(data.name)}</span> <span class="dim">· CS @ NUS · Singapore</span><br/>software engineer, growing into DevOps and cloud, curious about what AI can do.`,
     },
     ls: {
-      help: 'list projects',
-      run: () =>
+      help: 'list projects (-a for all)',
+      run: (a) =>
         `<pre>${data.projects
-          .map((p) => `<span class="${p.featured ? 'acc' : 'dim'}">${p.id.padEnd(20)}</span><span class="dim ls-d">${esc(p.tagline)}</span>`)
-          .join('\n')}</pre><span class="dim">try: </span>open gatebound`,
+          .filter((p) => a[0] === '-a' || p.featured)
+          .map((p) => `<span class="${p.featured ? 'acc' : 'dim'}">${p.id.padEnd(a[0] === '-a' ? 20 : 16)}</span><span class="dim ls-d">${esc(p.tagline)}</span>`)
+          .join('\n')}</pre><span class="dim">try: </span>open settle<span class="dim">${a[0] === '-a' ? '' : ', or ls -a for all'}</span>`,
     },
     open: {
       help: 'open <project>',
@@ -686,6 +695,7 @@ function initTerminal() {
   const exec = (raw: string) => {
     const line = raw.trim();
     print(esc(line) || '&nbsp;', 'cmd');
+    const typed = out.lastElementChild as HTMLElement;
     if (!line) return;
     history.push(line);
     hIdx = history.length;
@@ -693,6 +703,9 @@ function initTerminal() {
     const cmd = commands[name.toLowerCase()];
     const res = cmd ? cmd.run(args) : `<span class="warn">command not found:</span> ${esc(name)}. type <span class="acc">help</span>.`;
     if (res) print(res);
+    // Long output: show it from the command down, not only its last lines.
+    const top = typed.getBoundingClientRect().top - screen.getBoundingClientRect().top - 14;
+    if (typed.isConnected && top < 0) screen.scrollTop += top;
   };
 
   form.addEventListener('submit', (e) => {
@@ -709,9 +722,11 @@ function initTerminal() {
       e.preventDefault();
       hIdx = Math.min(history.length, hIdx + 1);
       input.value = history[hIdx] ?? '';
-    } else if (e.key === 'Tab') {
-      e.preventDefault();
-      const [n, ...rest] = input.value.split(' ');
+    } else if (e.key === 'Tab' && !e.shiftKey && input.value.trim()) {
+      // Completes a half-typed word. Otherwise Tab moves on as usual, so
+      // keyboard users are never stuck in the terminal.
+      const before = input.value;
+      const [n, ...rest] = before.split(' ');
       if (rest.length) {
         const p = find(rest.join(''));
         if (p) input.value = `${n} ${p.id}`;
@@ -719,6 +734,7 @@ function initTerminal() {
         const m = Object.keys(commands).filter((k) => k.startsWith(n) && commands[k].help);
         if (m.length === 1) input.value = m[0] + ' ';
       }
+      if (input.value !== before) e.preventDefault();
     }
   });
   screen.addEventListener('click', () => {

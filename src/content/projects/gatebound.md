@@ -16,6 +16,17 @@ stats:
   - { value: '27k', label: 'lines of TypeScript' }
   - { value: '640+', label: 'unit tests' }
   - { value: '0', label: 'audio or texture files' }
+brief:
+  problem: Game rules mixed with drawing code cannot be tested, and difficulty tuned by feel drifts with every change.
+  decision: Keep every rule in a pure simulation that never touches the screen, so tests and a bot can run it.
+  result: 640+ tests and a bot that plays every rank guard each push before it goes live.
+flow:
+  title: how it fits together
+  steps:
+    - [{ name: Player input, note: 'Keyboard, mouse or controller' }, { name: Tests and bot, note: Play the same rules with no screen }]
+    - [{ name: Simulation, note: 'Pure TypeScript, fixed 120 steps a second' }]
+    - [{ name: World state, note: One object holds everything }]
+    - [{ name: 3D view, note: 'Three.js, only reads' }, { name: Sound, note: 'Synthesised in code, only reads' }]
 ---
 
 ## What it is
