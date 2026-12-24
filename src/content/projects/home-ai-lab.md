@@ -39,7 +39,7 @@ network:
 ## Why I built it
 
 I had used AI tools, but never run a model myself. In December 2026 I turned my gaming PC
-(RTX 5070 Ti, 16 GB) into a private AI server to learn how language models work from the inside.
+(RTX 5070 Ti) into a private AI server to learn how language models work from the inside.
 I did not train the model. The work is everything around it: hosting, data, retrieval,
 automation and security.
 
