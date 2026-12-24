@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { Image } from 'astro:assets';
 
-// Games and films built mainly by directing AI. Each one is a single page
+// Games and a film built mainly by directing AI. Each one is a single page
 // hosted as-is under public/lab/.
 const lab = (await getCollection('projects'))
   .filter((p) => p.data.tier === 'lab')
@@ -15,8 +15,7 @@ const lab = (await getCollection('projects'))
     <p class="eyebrow" data-reveal>04 / lab</p>
     <h2 class="h2" data-reveal data-scramble-on-view>Learning new tech <span class="grad">by shipping it.</span></h2>
     <p class="lede" data-reveal style="--i:1">
-      When I want to learn something new, I build a small, finished thing with it. These experiments, made while exploring
-      AI pair programming, taught me 3D graphics, pathfinding and frame-by-frame animation in the browser. They all run here.
+      Small, finished experiments built with AI. They taught me 3D graphics, pathfinding and animation in the browser.
     </p>
 
 
@@ -24,7 +23,7 @@ const lab = (await getCollection('projects'))
       {lab.map((p, i) => (
         <a class="tile" href={p.data.play} target="_blank" rel="noopener" data-reveal data-spotlight data-tilt style={`--i:${i % 2};--acc:${p.data.accent}`}>
           <div class="shot">
-            {p.data.cover && <Image src={p.data.cover} alt={`Screenshot of ${p.data.title}`} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 560px" format="webp" quality={72} class="shot-img" />}
+            {p.data.cover && <Image src={p.data.cover} alt={`Screenshot of ${p.data.title}`} widths={[480, 800]} sizes="(max-width: 860px) 92vw, 380px" format="webp" quality={72} class="shot-img" />}
             <span class="kind mono">{p.data.kind === 'film' ? '▶ stop-motion film' : '◆ playable game'}</span>
           </div>
           <div class="txt">
@@ -38,7 +37,7 @@ const lab = (await getCollection('projects'))
         </a>
       ))}
     </div>
-    <p class="note mono" data-reveal>// games need a keyboard and mouse; films work everywhere</p>
+    <p class="note mono" data-reveal>// games need a keyboard and mouse; the film works everywhere</p>
   </div>
 </section>
 
@@ -88,7 +87,7 @@ const lab = (await getCollection('projects'))
   .grid {
     margin-top: 28px;
     display: grid;
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
     gap: 20px;
   }
   .tile {

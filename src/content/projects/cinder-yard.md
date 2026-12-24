@@ -1,7 +1,7 @@
 ---
 title: Cinder Yard
 short: '3D wave shooter in a foundry'
-tagline: A first-person wave shooter in an abandoned foundry, with four maps, four guns, powers and a horror mode. Textures, sound and level layouts are all generated in code.
+tagline: "A first-person wave shooter in a foundry. Textures, sound and levels are all generated in code."
 tier: lab
 kind: game
 order: 12

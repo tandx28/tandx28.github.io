@@ -11,7 +11,7 @@ export const profile = {
   resume: '/resume.pdf',
   /** Search-result description: kept under 160 characters so Google shows all of it. */
   summary:
-    'NUS Computer Science student and software engineer growing into DevOps and cloud. Full-stack apps, CI/CD pipelines and AI tools, all tested.',
+    'NUS Computer Science student and software engineer growing into DevOps and cloud. Full-stack apps, CI/CD pipelines, Docker and AI tools.',
   blurb:
     'NUS Computer Science student and software engineer growing into DevOps and cloud. Builds full-stack apps and CI/CD pipelines, and explores what AI can do as one more tool, always with tests behind it.',
 };
@@ -39,22 +39,22 @@ export const practices = [
   {
     k: 'brief first',
     title: 'Write the brief before the code',
-    body: 'Every project starts with an instruction file (CLAUDE.md or AGENTS.md): the architecture, the rules the code must keep and what "done" means. Agents reread it each session, so I explain a project once.',
+    body: 'Every project starts with an instruction file: the architecture, the rules and what "done" means.',
   },
   {
     k: 'token budget',
     title: 'Spend tokens where they change the answer',
-    body: 'Searches and wide reads go to cheaper sub-agents, replies stay terse, and batch jobs run on local models through Ollama at zero API cost. The strongest model is saved for design calls and hard bugs.',
+    body: 'Cheaper agents do the searching and local models run batch jobs. The strongest model is saved for design and hard bugs.',
   },
   {
     k: 'proof',
     title: 'Make the AI prove its work',
-    body: 'Nothing is done because a model says so. Type checks, unit tests, a browser check and a read of the diff come first, and failures go back with the exact error, not "it does not work".',
+    body: 'Type checks, tests, a browser check and a read of the diff come before anything ships.',
   },
   {
     k: 'orchestration',
     title: 'Give agents jobs, and boundaries',
-    body: 'Scheduled agents sync my courses from Canvas nightly and keep my planner current. Each one owns its own data: Codex writes the planner, Claude only reads it, so they never collide.',
+    body: 'Scheduled agents sync my courses every night. Each one owns its own data, so they never collide.',
   },
 ];
 
@@ -65,7 +65,7 @@ export const press = [
     date: '12 Jul 2025',
     title: 'More police NSFs may be recruited to tackle online scams',
     url: 'https://www.straitstimes.com/singapore/courts-crime/more-nsfs-may-be-recruited-to-tackle-scams-police',
-    note: 'Interviewed on joining the pioneer batch of national service cybercrime operators and blocking a fake bank site within minutes.',
+    note: 'Interviewed on joining the pioneer batch and blocking a fake bank site within minutes.',
   },
 ];
 
@@ -81,7 +81,7 @@ export const journey = [
     what: 'Cybercrime Operator (national service)',
     where: 'Singapore Police Force, Cybercrime Command',
     notes: [
-      'Pioneer batch of the national service cybercrime operator vocation, at the Threat Intelligence Centre.',
+      'Pioneer batch of national service cybercrime operators, at the Threat Intelligence Centre.',
       'Identified and disrupted scam websites, and built internal tools that sped up the team’s work.',
       'Received the SPF Director’s Award. Featured in The Straits Times.',
     ],
@@ -91,9 +91,9 @@ export const journey = [
     what: 'Software Development Intern',
     where: 'A*STAR',
     notes: [
-      'Angular and TypeScript features plus C#/.NET APIs for a continuous last-mile logistics platform.',
-      'Tested APIs with Swagger and Postman; traced delivery-job payload mismatches with scripts and visual reports.',
-      'Refactored components with design patterns to make them easier to maintain.',
+      'Built Angular features and C#/.NET APIs for a last-mile logistics platform.',
+      'Tested APIs with Swagger and Postman, and traced delivery-job payload mismatches with scripts.',
+      'Refactored components so they were easier to maintain.',
     ],
   },
   {
@@ -105,11 +105,11 @@ export const journey = [
 ];
 
 export const stack: { group: string; items: string[] }[] = [
-  { group: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL', 'R'] },
-  { group: 'frontend', items: ['Angular', 'React', 'Astro', 'Three.js', 'Vite', 'Webpack'] },
-  { group: 'backend', items: ['.NET', 'Node.js', 'REST', 'Swagger', 'Postman', 'Keycloak'] },
-  { group: 'devops & cloud', items: ['GitHub Actions', 'CI/CD', 'Docker', 'AWS (serverless)', 'Vercel', 'Linux', 'WSL 2', 'Tailscale', 'launchd / cron'] },
+  { group: 'languages', items: ['TypeScript', 'JavaScript', 'Python', 'C#', 'Java', 'SQL'] },
+  { group: 'frontend', items: ['Angular', 'React', 'Astro', 'Three.js'] },
+  { group: 'backend', items: ['.NET', 'Node.js', 'REST', 'Swagger'] },
+  { group: 'devops & cloud', items: ['CI/CD', 'GitHub Actions', 'Docker', 'AWS (serverless)', 'Linux', 'Tailscale'] },
   { group: 'data', items: ['MySQL', 'SQL Server', 'MongoDB', 'Redis'] },
-  { group: 'ai', items: ['Claude Code', 'Codex', 'Claude API', 'Ollama', 'Open WebUI', 'RAG', 'MCP', 'Sub-agents', 'Prompt design'] },
-  { group: 'practice', items: ['Vitest', 'node:test', 'Git', 'Secure coding'] },
+  { group: 'ai', items: ['Claude Code', 'Codex', 'Ollama', 'RAG', 'MCP'] },
+  { group: 'practice', items: ['Vitest', 'Git', 'Secure coding'] },
 ];

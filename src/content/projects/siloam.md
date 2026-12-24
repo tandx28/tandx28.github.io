@@ -2,7 +2,7 @@
 title: School website revamp
 seoTitle: 'School website revamp, student team project'
 short: 'school website revamp'
-tagline: Leading platform and quality for a student team rebuilding a school's website with SiloamXperience.
+tagline: "Leading platform and quality for a student team rebuilding a school's website."
 tier: featured
 order: 6
 year: '2026'

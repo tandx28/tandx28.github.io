@@ -1,7 +1,7 @@
 ---
 title: Untitled Levelling Game
 short: '3D browser action game'
-tagline: A 3D browser game I built while exploring AI pair programming, kept honest by 640+ unit tests, CI and a bot that plays every level to measure the difficulty.
+tagline: "A 3D browser game with 640+ unit tests, a CI/CD pipeline and a bot that plays every level to measure difficulty."
 tier: featured
 order: 1
 year: '2026'

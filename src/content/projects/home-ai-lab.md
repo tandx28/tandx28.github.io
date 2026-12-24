@@ -2,7 +2,7 @@
 title: Home AI Lab
 seoTitle: 'Home AI Lab: a self-hosted AI tutor with RAG'
 short: 'self-hosted AI tutor'
-tagline: A private AI tutor on my own gaming PC. A 20-billion-parameter model runs entirely on the graphics card and answers from my university notes.
+tagline: "A private AI tutor I host in Docker on my own PC. It runs a 20-billion-parameter model and answers from my university notes."
 tier: featured
 order: 3
 year: '2026'

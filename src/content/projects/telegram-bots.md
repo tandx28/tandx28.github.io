@@ -1,7 +1,7 @@
 ---
 title: Telegram bots
 short: 'scheduled poll bots'
-tagline: Bots that post scheduled polls and daily briefs to group chats, with custom times and on/off switches per chat.
+tagline: "Scheduled polls and daily briefs for group chats."
 tier: small
 order: 8
 year: '2025 - 2026'

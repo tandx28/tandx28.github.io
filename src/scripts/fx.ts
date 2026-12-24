@@ -643,7 +643,7 @@ function initTerminal() {
       },
     },
     lab: {
-      help: 'games and films built with AI',
+      help: 'games and a film built with AI',
       run: () =>
         `<pre>${data.projects
           .filter((p) => p.live?.startsWith('/lab/'))

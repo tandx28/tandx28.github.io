@@ -2,9 +2,9 @@
 title: Study vault and agent pipeline
 seoTitle: 'Study vault: nightly Canvas sync with AI agents'
 short: 'nightly Canvas sync with AI agents'
-tagline: A nightly pipeline that pulls every course's files, deadlines and grades from Canvas into a searchable notes vault, coordinated with a separate AI planner agent.
+tagline: "Pulls every course file, deadline and grade from Canvas into searchable notes each night."
 tier: featured
-order: 4
+order: 5
 year: '2026'
 role: Solo developer
 status: private

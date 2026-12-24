@@ -4,6 +4,9 @@ import CardArt from './CardArt.astro';
 
 const all = (await getCollection('projects')).sort((a, b) => a.data.order - b.data.order);
 const featured = all.filter((p) => p.data.tier === 'featured');
+// Four lead the page; the other case studies become linked rows below.
+const lead = featured.slice(0, 4);
+const rest = featured.slice(4);
 const small = all.filter((p) => p.data.tier === 'small');
 const statusLabel = { live: 'live', 'in progress': 'building', private: 'private code' } as const;
 ---
@@ -12,11 +15,11 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
   <div class="container">
     <p class="eyebrow" data-reveal>03 / selected work</p>
     <h2 class="h2" data-reveal data-scramble-on-view>Things I've <span class="grad">built and shipped.</span></h2>
-    <p class="lede" data-reveal style="--i:1">Open any card for the story behind it, or jump straight into the live ones.</p>
+    <p class="lede" data-reveal style="--i:1">Four to start with. Each opens to the problem, the decision and the result.</p>
 
     <div class="cards">
-      {featured.map((p, i) => (
-        <article class={`card ${i === 0 || (featured.length % 2 === 0 && i === featured.length - 1) ? 'wide' : ''}`} data-reveal data-spotlight data-tilt style={`--i:${i % 2};--acc:${p.data.accent}`}>
+      {lead.map((p, i) => (
+        <article class={`card ${i === 0 || (lead.length % 2 === 0 && i === lead.length - 1) ? 'wide' : ''}`} data-reveal data-spotlight data-tilt style={`--i:${i % 2};--acc:${p.data.accent}`}>
           <a class="cover" href={`/projects/${p.id}/`} aria-label={`Read about ${p.data.title}`}></a>
           <div class="top mono">
             <span class="idx">0{i + 1}</span>
@@ -30,7 +33,7 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
             <h3 transition:name={`title-${p.id}`}>{p.data.title}</h3>
             <p class="tag">{p.data.tagline}</p>
             <ul class="stack">
-              {p.data.stack.slice(0, 5).map((s) => <li class="chip">{s}</li>)}
+              {p.data.stack.slice(0, 4).map((s) => <li class="chip">{s}</li>)}
             </ul>
             <div class="links mono">
               <span class="read">case study →</span>
@@ -42,8 +45,16 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
       ))}
     </div>
 
-    <h3 class="more mono" data-reveal>// also built</h3>
+    <h3 class="more mono" data-reveal>// more projects</h3>
     <ul class="rows">
+      {rest.map((p, i) => (
+        <li data-reveal style={`--i:${i};--acc:${p.data.accent}`}>
+          <span class="y mono">{p.data.year}</span>
+          <a class="t" href={`/projects/${p.id}/`}>{p.data.title}</a>
+          <span class="d">{p.data.tagline}</span>
+          <span class="s mono">case study →</span>
+        </li>
+      ))}
       {small.map((p, i) => (
         <li data-reveal style={`--i:${i};--acc:${p.data.accent}`}>
           <span class="y mono">{p.data.year}</span>
@@ -252,7 +263,14 @@ const statusLabel = { live: 'live', 'in progress': 'building', private: 'private
     transform-origin: left;
     transition: transform 0.6s var(--ease);
   }
-  .rows li:hover::before {
+  /* The title's link covers the whole row. */
+  a.t::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+  }
+  .rows li:hover::before,
+  .rows li:focus-within::before {
     transform: scaleX(1);
   }
   .y,

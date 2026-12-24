@@ -1,7 +1,7 @@
 ---
 title: Rook & Ruin
 short: 'chess where captures are duels'
-tagline: Chess where a capture is only a challenge. Each one rolls a duel, from a first-person shootout to a kart race or a platform brawl, and every piece fights with its own weapon.
+tagline: "Chess where every capture is a duel, from a first-person shootout to a kart race."
 tier: lab
 kind: game
 order: 11

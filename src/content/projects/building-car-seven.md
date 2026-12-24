@@ -1,7 +1,7 @@
 ---
 title: Building Car Seven
 short: 'stop-motion F1 build'
-tagline: A stop-motion film of a Formula 1 car assembled from paper cut-outs on a blueprint, fifteen assemblies in race-team order. Scrub it, step it pose by pose, or reshoot it on ones, twos or threes.
+tagline: "A Formula 1 car assembled from paper cut-outs. Scrub it or step through it pose by pose."
 tier: lab
 kind: film
 order: 13

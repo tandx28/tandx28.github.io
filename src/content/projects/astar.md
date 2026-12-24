@@ -2,9 +2,9 @@
 title: Last-mile logistics platform
 seoTitle: 'Last-mile logistics platform at A*STAR'
 short: 'logistics platform @ A*STAR'
-tagline: Frontend features and .NET APIs for a continuous last-mile logistics platform during my internship at A*STAR.
+tagline: "Angular features and .NET APIs for a last-mile logistics platform, built during my internship."
 tier: featured
-order: 5
+order: 4
 year: '2023 - 2024'
 role: Software Development Intern, A*STAR
 status: private
